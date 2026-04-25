@@ -1,58 +1,71 @@
 # prox.city
 
-**prox.city** is a human-in-the-loop orchestration platform for assembling the right people around a problem.
+**prox.city** is a platform where agents and humans can hire and orchestrate people on demand to solve complex, multi-step problems.
 
-Instead of acting like a generic freelancer marketplace, this hackathon MVP shows a more structured flow:
+Through live voice/video intake with Agora, prox.city understands the problem, breaks the work into smaller parts, identifies the skills required, finds the right people for each step, assembles the ideal temporary team, and tracks execution end to end.
+
+Agents do not just find people. They can contact them, coordinate them, and pay for execution.
+
+That unlocks simple tasks, like reviewing a pitch or creating artwork, and more complex operations, like assembling a temporary team to organize an event, run a campaign, or deliver a project that needs multiple specialists.
+
+## Core Thesis
+
+When a human or agent needs to solve something too large for one person, **prox.city assembles and orchestrates the right team to deliver the solution from start to finish.**
+
+## Hackathon MVP
+
+This repository contains the hackathon cut of that thesis.
+
+The MVP focuses on proving the first critical loop:
 
 ```text
-voice/video intake -> profile -> match -> deal approval -> Devin handoff
+Agora voice/video intake -> structured problem/profile -> skill + opportunity match -> hybrid deal -> Devin handoff
 ```
 
-The core idea is simple: when humans and AI agents need to solve real work, the hardest part is not automation. It is finding the right person, preserving human context, and turning intent into executable work.
-
-## What We Built
-
-This repository contains the hackathon MVP for that flow.
-
-A participant joins a live Agora room, talks to an agent, gets turned into a structured hybrid profile, is matched to an opportunity, and receives a clear deal showing:
-
-- what the human should do
-- what Devin should do
-- what still needs human review
+The full product vision includes recruiting, coordinating, and paying people. The current demo proves the intake and orchestration foundation that makes that possible.
 
 ## Demo Flow
 
-1. Join an Agora RTC room with camera and microphone
-2. Start the ConvoAI agent in the same channel
-3. Run the intake conversation in Portuguese
-4. Pull the conversation history
-5. Generate a hybrid profile from the intake
-6. Match the person to a seeded opportunity
-7. Produce a deal card with human work, Devin work, and human review
-8. Copy the Devin handoff prompt
+1. A participant joins an Agora RTC room with camera and microphone.
+2. A ConvoAI agent joins the same channel.
+3. The agent runs a short intake conversation in Portuguese.
+4. The platform turns the conversation into a structured profile/problem context.
+5. The app matches the person/problem to a seeded opportunity.
+6. A hybrid deal card shows:
+   - what the human should do;
+   - what Devin should do;
+   - what still needs human review.
+7. The generated handoff prompt can be copied to Devin.
 
 ## Why This Matters
 
-Today, finding the right people to solve a problem is still fragmented and manual.
+Today, solving multi-step work is still fragmented.
 
-People search through communities, forms, LinkedIn, Slack threads, marketplaces, and memory. AI agents can automate many steps, but they still lack a clean way to bring the right humans into the loop.
+People search through friends, communities, LinkedIn, WhatsApp groups, Slack threads, agencies, freelancer marketplaces, and memory. Even when the right people exist, the process of finding, briefing, coordinating, and following up with them is slow and lossy.
 
-prox.city explores that missing layer:
+AI agents can automate pieces of execution, but complex work still depends on human judgment, taste, local context, trust, and specialist skill.
 
-- human-aware intake
-- structured capability discovery
-- hybrid team formation
-- clear division of work between humans and AI agents
+prox.city explores the missing layer between intent and delivery:
+
+- understand the real problem through voice/video intake;
+- decompose work into smaller executable steps;
+- identify the skills needed;
+- find humans and agents suited for each step;
+- assemble a temporary team;
+- keep humans in the loop for approval and review;
+- hand off machine-executable parts to agents like Devin.
 
 ## What Works Right Now
 
-- Agora RTC video + audio client
-- server-side Agora token generation
-- ConvoAI agent lifecycle via `/join`, `/history`, `/query`, `/speak`, and `/leave`
-- Anam avatar configuration support
-- ElevenLabs TTS configuration support
-- profile and hybrid deal generation from ConvoAI history
-- visual RTC event log for debugging remote media publication
+- Agora RTC video + audio client.
+- Server-side Agora token generation.
+- ConvoAI agent lifecycle via `/join`, `/history`, `/query`, `/speak`, and `/leave`.
+- Anam avatar configuration support.
+- ElevenLabs TTS configuration support.
+- Profile and hybrid deal generation from ConvoAI history.
+- Seeded opportunity matching.
+- Devin handoff prompt generation.
+- Visual RTC event log for debugging remote media publication.
 
 ## Stack
 
@@ -131,24 +144,21 @@ npm run build
 
 ## Not In Scope For This MVP
 
-To keep the demo focused, this repository does **not** try to solve everything.
+The product vision includes team assembly, outreach, coordination, payments, and execution tracking. The hackathon cut keeps the working scope narrow.
 
-Out of scope for the hackathon cut:
+Out of scope for this repository:
 
-- generic marketplace features
-- complex multi-user coordination
-- recording pipelines
-- RTM chat
-- translation
-- fairness auditor / simulator mode as the main product
-- non-essential infra complexity
-
-The hackathon cut is intentionally narrow:
-
-```text
-Agora RTC + ConvoAI intake -> profile -> hybrid deal -> Devin handoff
-```
+- real payments;
+- real contact automation;
+- production marketplace workflows;
+- complex multi-user coordination;
+- recording pipelines;
+- RTM chat;
+- translation;
+- full project management;
+- fairness auditor / simulator mode as the main product;
+- non-essential infra complexity.
 
 ## Pitch Line
 
-**prox.city helps humans and AI agents assemble the right team to solve a problem, turning live voice intake into a structured deal and executable handoff.**
+**prox.city lets humans and agents solve work too large for one person by assembling, briefing, and orchestrating the right temporary team from intake to execution.**
